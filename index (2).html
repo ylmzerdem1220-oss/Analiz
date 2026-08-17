@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKS Akıllı Net & Strateji Analizörü</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --bg: #F3F4F6;
+            --card: #FFFFFF;
+            --text: #1F2937;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #6B7280;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid #E5E7EB;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            background: #F9FAFB;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+        }
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        .input-group input, .input-group select {
+            padding: 8px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 1em;
+            background-color: white;
+        }
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .sub-btn {
+            padding: 8px;
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+        .card {
+            background: #F8FAFC;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #1E293B;
+            font-size: 1.1em;
+        }
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .interactive-box {
+            background: #FFFFFF;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>YKS Akıllı Analizörü</h1>
+    <p class="subtitle">TYT ve AYT netlerini gir, röntgenini çekelim ve stratejini belirleyelim.</p>
+
+    <!-- TYT DERSLERİ -->
+    <div class="section-title">TYT Dersleri</div>
+    <div class="grid">
+        <div class="input-group">
+            <label>TYT Türkçe Net</label>
+            <input type="number" id="tyt_turkce" value="25" min="0" max="40">
+        </div>
+        <div class="input-group">
+            <label>TYT Matematik Net</label>
+            <input type="number" id="tyt_mat" value="15" min="0" max="40">
+        </div>
+        <div class="input-group">
+            <label>TYT Sosyal Net</label>
+            <input type="number" id="tyt_sosyal" value="12" min="0" max="20">
+        </div>
+        <div class="input-group">
+            <label>TYT Fen Net</label>
+            <input type="number" id="tyt_fen" value="8" min="0" max="20">
+        </div>
+    </div>
+
+    <!-- AYT DERSLERİ -->
+    <div class="section-title">AYT Dersleri</div>
+    <div class="grid">
+        <div class="input-group">
+            <label>AYT Matematik Net</label>
+            <input type="number" id="ayt_mat" value="10" min="0" max="40">
+        </div>
+        <div class="input-group">
+            <label>AYT Fizik Net</label>
+            <input type="number" id="ayt_fizik" value="4" min="0" max="14">
+        </div>
+        <div class="input-group">
+            <label>AYT Kimya Net</label>
+            <input type="number" id="ayt_kimya" value="5" min="0" max="13">
+        </div>
+        <div class="input-group">
+            <label>AYT Biyoloji Net</label>
+            <input type="number" id="ayt_biyo" value="6" min="0" max="13">
+        </div>
+        <div class="input-group">
+            <label>AYT Edebiyat Net</label>
+            <input type="number" id="ayt_edebiyat" value="0" min="0" max="24">
+        </div>
+        <div class="input-group">
+            <label>AYT Tarih-1 Net</label>
+            <input type="number" id="ayt_tarih1" value="0" min="0" max="10">
+        </div>
+        <div class="input-group">
+            <label>AYT Coğrafya-1 Net</label>
+            <input type="number" id="ayt_cog1" value="0" min="0" max="6">
+        </div>
+    </div>
+
+    <button onclick="analizEt()">Detaylı Analiz Yap</button>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+        
+        <!-- Toplam Net Özeti -->
+        <div class="card">
+            <h3>Net Özeti</h3>
+            <p id="analiz0"></p>
+        </div>
+
+        <!-- 1. Soru Kaçırma Analizi -->
+        <div class="card">
+            <h3>1. Kaçırılan Net Analizi (Röntgen)</h3>
+            <p id="analiz1"></p>
+        </div>
+
+        <!-- 2. Hedef Kıyaslama -->
+        <div class="card">
+            <h3>2. Hedef Durumu</h3>
+            <p id="analiz2"></p>
+        </div>
+
+        <!-- 3. Hızlı Net Artırma Stratejisi (İnteraktif) -->
+        <div class="card">
+            <h3>3. Hızlı Net Artırma Stratejisi</h3>
+            <p>Hangi derse kaç gün ayıracağını seç, kazancını hesaplayalım:</p>
+            <div class="interactive-box">
+                <div class="grid">
+                    <div class="input-group">
+                        <label>Ders Seç:</label>
+                        <select id="strateji_ders">
+                            <option value="tyt_sosyal">TYT Sosyal</option>
+                            <option value="tyt_turkce">TYT Türkçe (Paragraf)</option>
+                            <option value="tyt_mat">TYT Matematik</option>
+                            <option value="tyt_fen">TYT Fen</option>
+                            <option value="ayt_mat">AYT Matematik</option>
+                            <option value="ayt_fen">AYT Fen</option>
+                            <option value="ayt_edebiyat">AYT Edebiyat</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Çalışılacak Gün:</label>
+                        <input type="number" id="strateji_gun" value="3" min="1" max="30">
+                    </div>
+                </div>
+                <button class="sub-btn" onclick="hesaplaStrateji()">Strateji Hesapla</button>
+                <p id="strateji_sonuc" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+        </div>
+
+        <!-- 4. +1 Netin Sıralama Etkisi (İnteraktif) -->
+        <div class="card">
+            <h3>4. +1 Netin Sıralama Etkisi</h3>
+            <p>Seçeceğin dersteki +1 netin seni kaç kişi öne geçireceğini gör:</p>
+            <div class="interactive-box">
+                <div class="grid">
+                    <div class="input-group">
+                        <label>Ders Seç:</label>
+                        <select id="siralama_ders">
+                            <option value="ayt_mat">AYT Matematik</option>
+                            <option value="ayt_fen">AYT Fen</option>
+                            <option value="ayt_edebiyat">AYT Edebiyat</option>
+                            <option value="tyt_mat">TYT Matematik</option>
+                            <option value="tyt_turkce">TYT Türkçe</option>
+                            <option value="tyt_fen">TYT Fen</option>
+                            <option value="tyt_sosyal">TYT Sosyal</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="sub-btn" onclick="hesaplaSiralamaEtkisi()">Etkiyi Hesapla</button>
+                <p id="siralama_sonuc" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function analizEt() {
+    // TYT Netleri
+    const tytTurkce = parseFloat(document.getElementById('tyt_turkce').value) || 0;
+    const tytMat = parseFloat(document.getElementById('tyt_mat').value) || 0;
+    const tytSosyal = parseFloat(document.getElementById('tyt_sosyal').value) || 0;
+    const tytFen = parseFloat(document.getElementById('tyt_fen').value) || 0;
+    const tytToplam = tytTurkce + tytMat + tytSosyal + tytFen;
+
+    // AYT Netleri
+    const aytMat = parseFloat(document.getElementById('ayt_mat').value) || 0;
+    const aytFizik = parseFloat(document.getElementById('ayt_fizik').value) || 0;
+    const aytKimya = parseFloat(document.getElementById('ayt_kimya').value) || 0;
+    const aytBiyo = parseFloat(document.getElementById('ayt_biyo').value) || 0;
+    const aytEdebiyat = parseFloat(document.getElementById('ayt_edebiyat').value) || 0;
+    const aytTarih1 = parseFloat(document.getElementById('ayt_tarih1').value) || 0;
+    const aytCog1 = parseFloat(document.getElementById('ayt_cog1').value) || 0;
+    const aytToplam = aytMat + aytFizik + aytKimya + aytBiyo + aytEdebiyat + aytTarih1 + aytCog1;
+
+    // Özet
+    document.getElementById('analiz0').innerHTML = 
+        `TYT Toplam Net: <span class="highlight">${tytToplam.toFixed(2)}</span><br>` +
+        `AYT Toplam Net: <span class="highlight">${aytToplam.toFixed(2)}</span>`;
+
+    // 1. Röntgen Analizi
+    let enDüşükDers = "TYT Fen";
+    let potansiyel = 20 - tytFen;
+    if (tytMat < 20 && tytMat <= tytFen) { enDüşükDers = "TYT Matematik"; potansiyel = 40 - tytMat; }
+    else if (aytMat < 20) { enDüşükDers = "AYT Matematik"; potansiyel = 40 - aytMat; }
+
+    document.getElementById('analiz1').innerHTML = 
+        `Gelişime en açık alanın: <span class="highlight">${enDüşükDers}</span>.<br>` +
+        `Burada potansiyel <span class="highlight">+${potansiyel.toFixed(1)}</span> netlik artış alanı var!`;
+
+    // 2. Hedef Kıyaslama
+    document.getElementById('analiz2').innerHTML = 
+        `İyi bir üniversite için ortalama <b>75 TYT / 50 AYT</b> neti hedeflenebilir. <br>` +
+        `Hedefe ulaşmak için TYT'de <span class="highlight">${Math.max(0, 75 - tytToplam).toFixed(1)}</span>, ` +
+        `AYT'de <span class="highlight">${Math.max(0, 50 - aytToplam).toFixed(1)}</span> net eksiğin var.`;
+
+    document.getElementById('results').style.display = 'block';
+
+    // İlk açılışta interaktif kartları da çalıştır
+    hesaplaStrateji();
+    hesaplaSiralamaEtkisi();
+}
+
+function hesaplaStrateji() {
+    const ders = document.getElementById('strateji_ders').value;
+    const gun = parseInt(document.getElementById('strateji_gun').value) || 1;
+    let netKazanclari = {
+        'tyt_sosyal': 1.2,
+        'tyt_turkce': 0.8,
+        'tyt_fen': 0.9,
+        'tyt_mat': 0.5,
+        'ayt_mat': 0.4,
+        'ayt_fen': 0.6,
+        'ayt_edebiyat': 1.1
+    };
+
+    let tahminiNet = (netKazanclari[ders] * gun).toFixed(1);
+    let dersAdi = document.getElementById('strateji_ders').options[document.getElementById('strateji_ders').selectedIndex].text;
+
+    document.getElementById('strateji_sonuc').innerHTML = 
+        `<span class="highlight">${gun} gün</span> boyunca <b>${dersAdi}</b> çalışarak yaklaşık <span class="highlight">+${tahminiNet} net</span> kazanabilirsin!`;
+}
+
+function hesaplaSiralamaEtkisi() {
+    const ders = document.getElementById('siralama_ders').value;
+    
+    // Katsayılar ve standart sapma dinamiklerine göre ortalama sıralama etkisi
+    let etkiOranlari = {
+        'ayt_mat': 14500,
+        'ayt_fen': 12800,
+        'ayt_edebiyat': 11000,
+        'tyt_mat': 9500,
+        'tyt_fen': 8200,
+        'tyt_turkce': 6500,
+        'tyt_sosyal': 5800
+    };
+
+    let kisi = etkiOranlari[ders] || 8000;
+    let dersAdi = document.getElementById('siralama_ders').options[document.getElementById('siralama_ders').selectedIndex].text;
+
+    document.getElementById('siralama_sonuc').innerHTML = 
+        `<b>${dersAdi}</b> dersinden yapacağın fazladan <b>+1 Net</b>, seni yaklaşık <span class="highlight">${kisi.toLocaleString('tr-TR')} kişinin</span> öne geçirecek!`;
+}
+</script>
+
+</body>
+</html>
